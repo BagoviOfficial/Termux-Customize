@@ -18,7 +18,8 @@ fail() {
     exit 1
 }
 
-if [[ -z "$PREFIX" || "$PREFIX" != *com.termux* ]]; then
+PREFIX_VALUE="$(printenv PREFIX 2>/dev/null || true)"
+if [[ -z "$PREFIX_VALUE" || "$PREFIX_VALUE" != *com.termux* ]]; then
     fail "This installer is intended for Termux on Android."
 fi
 command -v bash >/dev/null 2>&1 || fail "Bash is required."
@@ -32,8 +33,8 @@ if [[ -f "$CONFIG_FILE" ]]; then
     source "$CONFIG_FILE"
 fi
 
-DEFAULT_USER="$BAGOVI_USER"
-DEFAULT_HOST="$BAGOVI_HOST"
+DEFAULT_USER="$(printenv BAGOVI_USER 2>/dev/null || true)"
+DEFAULT_HOST="$(printenv BAGOVI_HOST 2>/dev/null || true)"
 [[ -n "$DEFAULT_USER" ]] || DEFAULT_USER="$(id -un 2>/dev/null || printf 'user')"
 [[ -n "$DEFAULT_HOST" ]] || DEFAULT_HOST="termux"
 
